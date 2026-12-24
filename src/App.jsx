@@ -32,7 +32,7 @@ export default function App() {
     '': [<Home setView={setView} />],
     work: slug ? (project ? [<Project project={project} setView={setView} />, project.name] : null) : [<Work />, 'Work'],
     // Old links from the previous site keep working.
-    portfolio: slug === 'films' ? [<Video setView={setView} />, 'Video'] : [<Work category={cat || undefined} />, cat ? cat.title : 'Work'],
+    portfolio: [<Work category={cat || undefined} />, cat ? cat.title : 'Work'],
     photo: [<Photo setView={setView} />, 'Photo'],
     video: [<Video setView={setView} />, 'Video'],
     services: [<Services />, 'Services'],

@@ -34,7 +34,7 @@ Everything lives in **`src/data/site.js`**.
 | Change the hero photos | `home.slides` (`pos` is the focal point when cropped) |
 | Change the headline or stats | `home.headline`, `home.stats` |
 | Add a project | Copy a block in `projects`. `featured: true` puts it on the home page (first six) |
-| Add photos | Put files in `public/images/work/`, list their paths in a project's `gallery`. They show on the Photo page too |
+| Add photos | Put files in `public/images/work/` (files in `images/projects/` also need a `name-800.jpg` copy), list their paths in a project's `gallery`. They show on the Photo page too |
 | Add a video | `video: { youtube: 'ID' }` or `{ vimeo: 'ID' }`, with an optional `poster` photo |
 | Make an original film playable | Fill in its `video` in `films` |
 | Add a client logo | Transparent PNG in `public/images/clients/`, then `logo:` in `clients` |

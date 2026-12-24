@@ -29,9 +29,7 @@ export const site = {
 
 export const home = {
   headline: ['Your story,', 'told like it', 'matters.'],
-  // The big video on Home and Video. When you cut a real showreel, change the ID,
-  // the title, and the heading ('The reel').
-  feature: { heading: 'Featured film', title: 'DuraSilk hype video', video: { youtube: 'rsrkAN43WSU' } },
+  feature: { heading: 'The reel', title: 'GET Media Productions showreel', video: { vimeo: '1207093492', poster: 'https://i.ytimg.com/vi/AUWTdXhbiaw/maxresdefault.jpg' } },
   workTitle: 'How we work',
   intro:
     "We're a full-service video and photo crew based in Kent, Ohio. We plan every shoot around where the work has to perform, then the same people you met on the first call show up, film it, and edit it.",
@@ -45,6 +43,7 @@ export const home = {
   // `pos` is the focal point, so the subject stays in frame on phones.
   slides: [
     { photo: 'eq-042', name: 'Equilibrium Pilates', work: 'equilibrium-pilates', pos: '50% 40%' },
+    { photo: 'images/projects/petit-9.jpg', name: 'Petit Auto Wash', work: 'petit-auto-wash', pos: '48% 40%' },
     { photo: 'derby-05', name: 'Soap Box Derby', work: 'soap-box-derby', pos: '55% 30%' },
     { photo: 'durasilk-2faced', name: 'DuraSilk', work: 'durasilk', pos: '36% 40%' },
     { photo: 'freezefest-060', name: 'Freezefest Volleyball', work: 'greater-cleveland-sports-commission', pos: '48% 30%' },
@@ -70,6 +69,12 @@ export const categories = [
     intro:
       'Every wedding is a film waiting to be made. We approach each one with the same cinematic eye we bring to every production, because the moments between the moments are the ones worth keeping.',
   },
+  {
+    slug: 'films',
+    name: 'Films',
+    title: 'Films',
+    sub: 'Original documentary and narrative work.',
+  },
 ]
 
 // ─── Projects ────────────────────────────────────────────────
@@ -81,6 +86,8 @@ export const categories = [
 //   note     one line on the card
 //   parts    one block per film: video, details, story
 //   gallery  photos (they also appear on the Photo page)
+//   photosHeading  optional heading above the photos
+//   credits  optional list of [role, name]
 export const projects = [
   {
     slug: 'durasilk',
@@ -108,6 +115,12 @@ export const projects = [
           'We worked directly with the DuraSilk team to concept and produce launch content for their 2Faced Collection, a new product line for professional salon stylists. Every deliverable was built with its placement in mind: scroll-stopping for social, conversion-focused for ads.',
       },
       {
+        title: 'Brand hype video',
+        video: { youtube: 'rsrkAN43WSU' },
+        details: [],
+        story: '',
+      },
+      {
         title: 'Moulin Rouge Launch',
         video: { vimeo: '1209338189' },
         details: [
@@ -120,6 +133,19 @@ export const projects = [
           "A hero video built to anchor DuraSilk's website, alongside short-form ad creative for Facebook, all shot in a single day. It communicates the collection's aesthetic and sends traffic directly to the product pages.",
       },
     ],
+  },
+  {
+    slug: 'petit-auto-wash',
+    name: 'Petit Auto Wash',
+    category: 'businesses',
+    featured: true,
+    cover: 'images/projects/petit-9.jpg',
+    pos: '48% 50%',
+    note: 'Commercial photography',
+    services: ['Commercial', 'Photography'],
+    tagline: 'The XT wash bay, photographed mid-wash.',
+    client: '',
+    gallery: ['images/projects/petit-9.jpg', 'images/projects/petit-17.jpg', 'images/projects/petit-22.jpg', 'images/projects/petit-30.jpg', 'images/projects/petit-13.jpg', 'images/projects/petit-34.jpg', 'images/projects/petit-1.jpg', 'images/projects/petit-39.jpg'],
   },
   {
     slug: 'greater-cleveland-sports-commission',
@@ -180,10 +206,9 @@ export const projects = [
     slug: 'new-berlin-brewing',
     name: 'New Berlin Brewing',
     category: 'businesses',
-    featured: true,
-    cover: 'newberlin-hat',
-    pos: '50% 50%',
-    note: 'Founders interviews',
+    cover: 'images/projects/oktoberfest-1049.jpg',
+    pos: '42% 50%',
+    note: 'Founders interviews and Oktoberfest',
     services: ['Brand Video', 'Event Coverage'],
     tagline: 'Brewed for the community that built it. North Canton, Ohio.',
     client:
@@ -200,8 +225,41 @@ export const projects = [
         ],
         story: 'In one day we produced a hero video highlighting their Founders Program, built for Instagram and the New Berlin website to draw people into the brewery.',
       },
+      {
+        title: 'Oktoberfest 2025',
+        video: { vimeo: '1207205670', poster: 'images/projects/oktoberfest-1241.jpg' },
+        details: [],
+        story: '',
+      },
     ],
-    stills: ['newberlin-1', 'newberlin-2', 'newberlin-3', 'newberlin-4', 'newberlin-5'],
+    gallery: ['images/projects/oktoberfest-1049.jpg', 'images/projects/oktoberfest-1021.jpg', 'images/projects/oktoberfest-1138.jpg', 'images/projects/oktoberfest-1087.jpg', 'images/projects/oktoberfest-1241.jpg', 'images/projects/oktoberfest-1203.jpg', 'images/projects/oktoberfest-1172.jpg'],
+    photosHeading: 'Oktoberfest photos',
+  },
+  {
+    slug: 'clearview-golf',
+    name: 'Clearview Golf Club',
+    category: 'businesses',
+    cover: 'images/projects/clearview-177.jpg',
+    pos: '50% 50%',
+    note: 'Event photography in East Canton',
+    services: ['Event Coverage', 'Photography'],
+    tagline: 'A day of speakers, instruction, and golf. East Canton, Ohio.',
+    client:
+      'World War II veteran William Powell opened Clearview in 1946, and the course still runs a free golf program for women veterans. We covered a September 2026 event there from the first speech to the last putt.',
+    gallery: ['images/projects/clearview-105.jpg', 'images/projects/clearview-177.jpg', 'images/projects/clearview-51.jpg', 'images/projects/clearview-187.jpg', 'images/projects/clearview-72.jpg', 'images/projects/clearview-134.jpg', 'images/projects/clearview-83.jpg', 'images/projects/clearview-210.jpg', 'images/projects/clearview-62.jpg', 'images/projects/clearview-156.jpg', 'images/projects/clearview-115.jpg'],
+  },
+  {
+    slug: 'wizards-in-the-woods',
+    name: 'Wizards in the Woods',
+    category: 'businesses',
+    cover: 'images/projects/wizards-15.jpg',
+    pos: '62% 50%',
+    note: 'Raptor Hallow Sanctuary',
+    services: ['Event Coverage', 'Photography'],
+    tagline: "Raptor Hallow Sanctuary's October 2025 event, with a hawk, an owl, and one very photogenic macaw.",
+    client: '',
+    parts: [{ title: 'Event recap', video: { vimeo: '1218064764', poster: 'images/projects/wizards-35.jpg' }, details: [], story: '' }],
+    gallery: ['images/projects/wizards-35.jpg', 'images/projects/wizards-15.jpg', 'images/projects/wizards-20.jpg', 'images/projects/wizards-30.jpg', 'images/projects/wizards-45.jpg', 'images/projects/wizards-5.jpg', 'images/projects/wizards-1.jpg'],
   },
   {
     slug: 'madison-jamie',
@@ -225,8 +283,38 @@ export const projects = [
     parts: [{ title: 'Brittney & Keith', video: { youtube: 'rQ5X43dbN1M', poster: 'brittney-keith' }, details: [], story: '' }],
   },
   {
+    slug: 'delaney-nathan',
+    name: 'Delaney & Nathan',
+    category: 'weddings',
+    cover: 'https://vumbnail.com/1235396731_large.jpg',
+    pos: '50% 50%',
+    note: 'Wedding film',
+    services: ['Wedding Film'],
+    parts: [{ title: 'Delaney & Nathan', video: { vimeo: '1242258872' }, details: [], story: '' }],
+  },
+  {
+    slug: 'errol-kennedy-wedding',
+    name: 'Errol & Kennedy, married',
+    category: 'weddings',
+    cover: 'images/projects/errol-wedding-2017.jpg',
+    pos: '45% 50%',
+    note: 'Wedding photography',
+    services: ['Wedding Photography'],
+    gallery: ['images/projects/errol-wedding-2017.jpg', 'images/projects/errol-wedding-1803.jpg', 'images/projects/errol-wedding-1973.jpg', 'images/projects/errol-wedding-1833.jpg', 'images/projects/errol-wedding-1756.jpg', 'images/projects/errol-wedding-2036.jpg', 'images/projects/errol-wedding-1781.jpg', 'images/projects/errol-wedding-2159.jpg', 'images/projects/errol-wedding-2112.jpg', 'images/projects/errol-wedding-2190.jpg'],
+  },
+  {
+    slug: 'andy-raia',
+    name: 'Andy & Raia',
+    category: 'weddings',
+    cover: 'images/projects/andy-raia-7432.jpg',
+    pos: '50% 50%',
+    note: 'Engagement and wedding photography',
+    services: ['Wedding Photography', 'Engagement Photography'],
+    gallery: ['images/projects/andy-raia-7369.jpg', 'images/projects/andy-raia-7432.jpg', 'images/projects/andy-raia-7329.jpg', 'images/projects/andy-raia-7344.jpg', 'images/projects/andy-raia-7306.jpg', 'images/projects/andy-raia-7505.jpg', 'images/projects/andy-raia-7257.jpg', 'images/projects/andy-raia-7499.jpg', 'images/projects/andy-raia-engagement-1.jpg', 'images/projects/andy-raia-engagement-11.jpg', 'images/projects/andy-raia-engagement-17.jpg', 'images/projects/andy-raia-engagement-6.jpg', 'images/projects/andy-raia-engagement-22.jpg', 'images/projects/andy-raia-engagement-33.jpg'],
+  },
+  {
     slug: 'errol-kennedy',
-    name: 'Errol & Kennedy',
+    name: 'Errol & Kennedy, engaged',
     category: 'weddings',
     cover: 'images/work/errol-kennedy.jpg',
     pos: '58% 50%',
@@ -242,15 +330,63 @@ export const projects = [
     pos: '55% 50%',
     note: 'Engagement photography',
     services: ['Engagement Photography'],
-    gallery: ['images/work/jenna-james.jpg'],
+    gallery: ['images/projects/jenna-james-11.jpg', 'images/projects/jenna-james-17.jpg', 'images/projects/jenna-james-1.jpg', 'images/projects/jenna-james-27.jpg', 'images/projects/jenna-james-6.jpg', 'images/projects/jenna-james-38.jpg', 'images/projects/jenna-james-22.jpg', 'images/projects/jenna-james-43.jpg', 'images/projects/jenna-james-33.jpg', 'images/projects/jenna-james-49.jpg'],
+  },
+  {
+    slug: 'wingman-down',
+    name: 'Wingman Down',
+    category: 'films',
+    cover: 'images/projects/wingman-poster.jpg',
+    pos: '50% 50%',
+    note: 'Nature documentary',
+    services: ['Documentary'],
+    tagline: 'A documentary short made with Raptor Hallow Sanctuary. Best Documentary Short, F3 Queen City Film Festival 2026.',
+    credits: [
+      ['Directed and edited by', 'Emma Haupt'],
+      ['Produced by', 'Taylor Eyink and Emma Haupt'],
+      ['Written by', 'Reilly Hall'],
+      ['Cinematography', 'TJ Laryea'],
+    ],
+    parts: [{ title: 'Wingman Down', video: { vimeo: '1207254344', poster: 'images/projects/wingman-1.jpg' }, details: [], story: '' }],
+    stills: ['images/projects/wingman-poster.jpg', 'images/projects/wingman-2.jpg', 'images/projects/wingman-3.jpg', 'images/projects/wingman-4.jpg'],
+  },
+  {
+    slug: 'message-failed',
+    name: 'Message Failed',
+    category: 'films',
+    cover: 'https://i.ytimg.com/vi/3WF_1J8wlzg/maxresdefault.jpg',
+    pos: '50% 50%',
+    note: 'Romantic comedy short',
+    services: ['Short Film'],
+    tagline: 'A romantic comedy short starring Dani Shevlin, Alexia Lynn, and Garrett Ford.',
+    credits: [
+      ['Written, directed, and edited by', 'Gracie Ford'],
+      ['Produced by', 'Emma Haupt'],
+      ['Cinematography', 'TJ Laryea'],
+    ],
+    parts: [
+      { title: 'Message Failed', video: { youtube: '3WF_1J8wlzg' }, details: [], story: '' },
+      { title: 'Trailer', video: { vimeo: '1207254356' }, details: [], story: '' },
+    ],
+  },
+  {
+    slug: 'rosewood',
+    name: 'Rosewood',
+    category: 'films',
+    cover: 'https://i.ytimg.com/vi/_K_ZkvD8BUM/maxresdefault.jpg',
+    pos: '42% 50%',
+    note: 'Horror short',
+    services: ['Short Film'],
+    tagline: 'A horror short made for the 48 Hour Film Festival.',
+    parts: [{ title: 'Rosewood', video: { youtube: '_K_ZkvD8BUM' }, details: [], story: '' }],
   },
 ]
 
 // Original films. Add a video ({ youtube } or { vimeo }) and the title becomes playable.
 export const films = [
-  { name: 'Wingman Down', kind: 'Nature documentary', award: 'Best Documentary Short, F3 Queen City Film Festival 2026', video: {} },
-  { name: 'Message Failed', kind: 'Romantic comedy short', video: {} },
-  { name: 'Rosewood', kind: 'Horror short', video: {} },
+  { name: 'Wingman Down', kind: 'Nature documentary', award: 'Best Documentary Short, F3 Queen City Film Festival 2026', page: 'wingman-down', video: { vimeo: '1207254344' } },
+  { name: 'Message Failed', kind: 'Romantic comedy short', page: 'message-failed', video: { youtube: '3WF_1J8wlzg' } },
+  { name: 'Rosewood', kind: 'Horror short', page: 'rosewood', video: { youtube: '_K_ZkvD8BUM' } },
   { name: 'Bodie', kind: 'Comedy short', video: {} },
 ]
 
@@ -270,6 +406,7 @@ export const clients = [
   { name: 'Greater Cleveland Sports Commission' },
   { name: 'Petit Auto Wash' },
   { name: 'Soap Box Derby' },
+  { name: 'Clearview Golf Club' },
 ]
 
 export const services = [

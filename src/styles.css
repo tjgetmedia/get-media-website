@@ -162,6 +162,7 @@ main { min-height: 70vh; }
 .films li { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 30px; padding-block: 24px; border-bottom: 1px solid #3b3a37; }
 .films h3 { flex: 1 1 340px; font: 700 clamp(1.3rem, 3vw, 2.4rem)/1.1 var(--display); }
 .films p { flex: 1 1 300px; color: #b9b5ad; }
+@media (min-width: 900px) { .films li { display: grid; grid-template-columns: 1fr 1fr 100px; } .films .btn { justify-self: end; } }
 .films strong { display: block; color: var(--gold); font-weight: 600; }
 
 /* Monthly */
@@ -179,6 +180,11 @@ main { min-height: 70vh; }
 /* Project */
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
 .tags li { padding: 6px 16px; border-radius: 99px; background: #f1efea; font-weight: 500; }
+.credits { display: grid; gap: 4px; margin-top: 32px; }
+.credits div { display: flex; flex-wrap: wrap; gap: 0 12px; }
+.credits dt { color: var(--soft); }
+.credits dd { font-weight: 600; }
+.films h3 a:hover { color: var(--gold); }
 .client { max-width: 66ch; margin-top: 32px; }
 .part { margin-top: clamp(40px, 6vw, 84px); }
 .part__text { display: grid; grid-template-columns: 1.3fr 1fr; gap: 30px clamp(40px, 7vw, 120px); margin-top: 34px; }

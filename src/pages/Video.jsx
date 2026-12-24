@@ -1,4 +1,5 @@
 import { films, home, projects } from '../data/site.js'
+import { Link } from '../router.jsx'
 import VideoTile, { hasVideo } from '../components/VideoTile.jsx'
 
 const from = (cat) =>
@@ -30,7 +31,7 @@ export default function Video({ setView }) {
         <ul className="films">
           {films.map((f) => (
             <li key={f.name}>
-              <h3>{f.name}</h3>
+              <h3>{f.page ? <Link to={`/work/${f.page}`}>{f.name}</Link> : f.name}</h3>
               <p>{f.kind}{f.award && <strong>{f.award}</strong>}</p>
               {hasVideo(f.video) && <button className="btn btn--pill" onClick={() => setView({ items: [{ video: f.video, title: f.name }], i: 0 })}>Watch</button>}
             </li>

@@ -7,7 +7,7 @@ export default function Work({ category }) {
   return (
     <section className="wrap page">
       <h1 className="h1">{category ? category.title : 'Work'}</h1>
-      <p className="lead">{category ? category.sub : 'Brand films, event coverage, and weddings from across Northeast Ohio.'}</p>
+      <p className="lead">{category ? category.sub : 'Brand films, event coverage, weddings, and original films from across Northeast Ohio.'}</p>
       <nav className="tabs" aria-label="Filter work">
         <Link to="/work" aria-current={!category ? 'page' : undefined}>All</Link>
         {categories.map((c) => (

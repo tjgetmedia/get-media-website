@@ -60,8 +60,12 @@ export const remote = {
 
 // photo('eq-042', 1000) → a URL. Paths like 'images/work/x.jpg' pass straight through.
 export const photo = (key, w = 1500) => {
-  if (!key || !remote[key]) return key || ''
+  if (!key || !remote[key]) {
+    // images/projects/ files come in two sizes: name.jpg and name-800.jpg
+    return key?.startsWith('images/projects/') && w <= 800 ? key.replace('.jpg', '-800.jpg') : key || ''
+  }
   return local ? `images/photos/${key}.jpg` : `${remote[key]}?format=${w}w`
 }
 export const srcSet = (key) =>
+  key?.startsWith('images/projects/') ? `${key.replace('.jpg', '-800.jpg')} 800w, ${key} 1900w` :
   !local && remote[key] ? [500, 750, 1000, 1500, 2500].map((w) => `${photo(key, w)} ${w}w`).join(', ') : undefined
