@@ -1,99 +1,58 @@
-import { home, projects, reasons } from '../data/site.js'
+import { home, process, projects, retainer } from '../data/site.js'
 import { Link } from '../router.jsx'
-import Video from '../components/Video.jsx'
+import Hero from '../components/Hero.jsx'
+import Accordion from '../components/Accordion.jsx'
 import Clients from '../components/Clients.jsx'
-import ProjectCard from '../components/ProjectCard.jsx'
-import FAQ from '../components/FAQ.jsx'
-import CTA from '../components/CTA.jsx'
+import Card from '../components/Card.jsx'
+import VideoTile from '../components/VideoTile.jsx'
 
-export default function Home() {
-  const bg = home.heroVideo
-  const featured = projects.filter((p) => p.featured).slice(0, 6)
-
+export default function Home({ setView }) {
+  const f = home.feature
+  const film = { video: f.video, title: f.title }
   return (
     <>
-      {/* Hero: full-screen looping reel */}
-      <section className="hero">
-        <div className="hero__media" aria-hidden="true">
-          <img className="hero__poster" src={`https://i.ytimg.com/vi/${bg}/maxresdefault.jpg`} alt="" onError={(e) => (e.currentTarget.style.display = 'none')} />
-          <iframe
-            className="hero__video"
-            src={`https://www.youtube-nocookie.com/embed/${bg}?autoplay=1&mute=1&loop=1&playlist=${bg}&controls=0&rel=0&modestbranding=1&playsinline=1&disablekb=1&iv_load_policy=3`}
-            title="Background reel"
-            tabIndex={-1}
-            allow="autoplay; encrypted-media"
-          />
-          <div className="hero__shade" />
-        </div>
-        <div className="hero__content container">
-          <h1 className="hero__title">GET Media Productions</h1>
-          <p className="hero__tag">{home.tagline}</p>
-          <div className="hero__ctas">
-            <Link to="/portfolio/businesses" className="btn btn--gold-outline">See Our Work</Link>
-            <Link to="/contact" className="btn btn--gold">Start a Project</Link>
+      <Hero />
+      <section className="dark reel">
+        <div className="wrap">
+          <h2 className="h2">{f.heading}</h2>
+          <VideoTile big {...film} onPlay={() => setView({ items: [film], i: 0 })} />
+          <div className="reel__foot">
+            <h3>{f.title}</h3>
+            <p>{f.note}</p>
+            <Link to={`/work/${f.page}`} className="more">About the film</Link>
           </div>
         </div>
-        <svg className="hero__curve" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 0C0 0 360 90 720 90C1080 90 1440 0 1440 0V90H0Z" />
-        </svg>
       </section>
-
-      {/* Intro + reel */}
-      <section className="intro">
-        <div className="container intro__grid">
-          <div className="reveal">
-            <h2 className="section-title section-title--left">{home.introTitle}</h2>
-            <p className="lead">{home.intro}</p>
-            <p className="intro__kicker">{home.introKicker}</p>
-          </div>
-          <div className="reveal" style={{ '--d': '120ms' }}>
-            <Video video={home.reel} title="GET Media Productions showreel" />
-          </div>
+      <section className="how wrap">
+        <div>
+          <h2 className="h2">{home.workTitle}</h2>
+          <p className="how__intro">{home.intro}</p>
+          <dl className="stats">
+            {home.stats.map(([n, l]) => <div key={l}><dt>{l}</dt><dd>{n}</dd></div>)}
+          </dl>
         </div>
+        <Accordion items={process} numbered />
       </section>
 
       <Clients />
 
-      {/* Selected work */}
-      <section className="grid-section grid-section--tint">
-        <div className="container">
-          <div className="row-head reveal">
-            <h2 className="section-title section-title--left">Selected Work</h2>
-            <Link to="/portfolio/businesses" className="arrow-link">View full portfolio →</Link>
-          </div>
-          <div className="pgrid">
-            {featured.map((p, i) => (
-              <ProjectCard key={p.slug} project={p} i={i} />
-            ))}
+      <section className="wrap recent">
+        <div className="head">
+          <h2 className="h2 h2--big">Recent work</h2>
+          <Link to="/work" className="more">See all work</Link>
+        </div>
+        <div className="cards">{projects.filter((p) => p.featured).slice(0, 6).map((p) => <Card key={p.slug} project={p} />)}</div>
+      </section>
+
+      <section className="monthly">
+        <div className="wrap">
+          <h2 className="h2 h2--big">{retainer.title}</h2>
+          <div>
+            <p>{retainer.copy}</p>
+            <Link to="/contact" className="btn btn--dark">Ask about monthly content</Link>
           </div>
         </div>
       </section>
-
-      {/* Why brands work with us */}
-      <section className="why">
-        <div className="container">
-          <h2 className="section-title reveal">Why Brands Work With Us</h2>
-          <div className="why__grid">
-            <div className="why__photo reveal">
-              <img src="images/team.jpg" alt="A GET Media shooter filming on location with a cinema camera" />
-            </div>
-            <ol className="why__list">
-              {reasons.map((r, i) => (
-                <li className="reveal" key={r.title} style={{ '--d': `${i * 70}ms` }}>
-                  <span className="why__num">{i + 1}</span>
-                  <div>
-                    <h3>{r.title}</h3>
-                    <p>{r.copy}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </div>
-      </section>
-
-      <FAQ />
-      <CTA />
     </>
   )
 }

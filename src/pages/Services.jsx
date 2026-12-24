@@ -1,53 +1,25 @@
-import { services, retainer, process } from '../data/site.js'
+import { faqs, retainer, services } from '../data/site.js'
 import { Link } from '../router.jsx'
-import PageHero from '../components/PageHero.jsx'
-import CTA from '../components/CTA.jsx'
+import Accordion from '../components/Accordion.jsx'
 
 export default function Services() {
   return (
-    <>
-      <PageHero title="Services" sub="Full-service video and photo production in Northeast Ohio." />
-
-      <section className="services">
-        <div className="container sgrid">
-          {services.map((s, i) => (
-            <article className="scard reveal" key={s.name} style={{ '--d': `${(i % 3) * 80}ms` }}>
-              <span className="scard__num">{String(i + 1).padStart(2, '0')}</span>
-              <h2>{s.name}</h2>
-              <p>{s.copy}</p>
-              <span className="scard__price">Custom Quoted</span>
-            </article>
-          ))}
+    <div className="page">
+      <section className="wrap">
+        <h1 className="h1">Services</h1>
+        <p className="lead">Every project is quoted individually. Tell us the goal and we'll tell you what it takes.</p>
+        <dl className="svc">{services.map((s) => <div key={s.name}><dt>{s.name}</dt><dd>{s.copy}</dd></div>)}</dl>
+      </section>
+      <section className="monthly">
+        <div className="wrap">
+          <h2 className="h2 h2--big">{retainer.title}</h2>
+          <div><p>{retainer.copy}</p><Link to="/contact" className="btn btn--dark">Ask about monthly content</Link></div>
         </div>
       </section>
-
-      <section className="retainer">
-        <div className="container retainer__inner reveal">
-          <div>
-            <p className="kicker kicker--left">For businesses that post every week</p>
-            <h2 className="retainer__title">{retainer.title}</h2>
-            <p>{retainer.copy}</p>
-          </div>
-          <Link to="/contact" className="btn btn--dark">Ask About Monthly Content</Link>
-        </div>
+      <section className="wrap how">
+        <h2 className="h2">Common questions</h2>
+        <Accordion items={faqs.map((f) => ({ title: f.q, copy: f.a }))} start={-1} />
       </section>
-
-      <section className="process">
-        <div className="container">
-          <h2 className="section-title reveal">How It Works</h2>
-          <ol className="process__steps">
-            {process.map((p, i) => (
-              <li className="reveal" key={p.title} style={{ '--d': `${i * 80}ms` }}>
-                <span className="process__num">{String(i + 1).padStart(2, '0')}</span>
-                <h3>{p.title}</h3>
-                <p>{p.copy}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <CTA />
-    </>
+    </div>
   )
 }
