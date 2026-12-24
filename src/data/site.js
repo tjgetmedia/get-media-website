@@ -21,20 +21,33 @@ export const site = {
   bookingUrl: '', // optional Calendly link → adds a "Book a call" button
 
   socials: {
-    instagram: '', // e.g. 'https://instagram.com/getmediaproductions'
-    facebook: '',
-    linkedin: '',
+    instagram: 'https://www.instagram.com/getmediaprod/',
+    facebook: 'https://www.facebook.com/profile.php?id=61575066645369',
+    linkedin: 'https://www.linkedin.com/company/get-media-productions-llc/',
   },
 }
 
 export const home = {
-  heroVideo: 'AUWTdXhbiaw', // silent looping background (YouTube)
+  headline: ['Your story,', 'told like it', 'matters.'],
   reel: { youtube: 'rsrkAN43WSU' },
-  tagline: 'Video and Photo Production You Can Count On',
-  introTitle: 'Full-Service Production',
+  workTitle: 'How we work',
   intro:
-    "We're a full-service production company based in Kent, Ohio, working with businesses, brands, and individuals across the region. From commercial brand content to wedding films to event coverage, every project is approached with a cinematic eye and a focus on what the audience actually feels watching it.",
-  introKicker: 'We bring the gear, the team, and the vision. You bring the story.',
+    "We're a full-service video and photo crew based in Kent, Ohio. We plan every shoot around where the work has to perform, then the same people you met on the first call show up, film it, and edit it.",
+  // Keep these true: they are the first numbers a client sees.
+  stats: [
+    ['5', 'person crew'],
+    ['2–4', 'week delivery'],
+    ['11', 'film festival selections'],
+  ],
+  // Rotating hero photos. `work` links the caption to a project page.
+  // `pos` is the focal point, so the subject stays in frame on phones.
+  slides: [
+    { photo: 'eq-042', name: 'Equilibrium Pilates', work: 'equilibrium-pilates', pos: '50% 40%' },
+    { photo: 'derby-05', name: 'Soap Box Derby', work: 'soap-box-derby', pos: '55% 30%' },
+    { photo: 'durasilk-2faced', name: 'DuraSilk', work: 'durasilk', pos: '36% 40%' },
+    { photo: 'freezefest-060', name: 'Freezefest Volleyball', work: 'greater-cleveland-sports-commission', pos: '48% 30%' },
+    { photo: 'images/work/errol-kennedy.jpg', name: 'Errol & Kennedy', work: 'errol-kennedy', pos: '55% 40%' },
+  ],
 }
 
 // Portfolio categories → each gets its own page at #/portfolio/<slug>
@@ -55,146 +68,196 @@ export const categories = [
     intro:
       'Every wedding is a film waiting to be made. We approach each one with the same cinematic eye we bring to every production, because the moments between the moments are the ones worth keeping.',
   },
-  {
-    slug: 'films',
-    name: 'Films',
-    title: 'Films',
-    sub: 'Original narrative and documentary work.',
-    intro: 'Our own stories, made with the same crew and care we bring to every client.',
-  },
 ]
 
 // ─── Projects ────────────────────────────────────────────────
-// Order here = order on the portfolio pages and the "next project" chain.
-// Each project gets its own page at #/work/<slug>.
+// Order here = order on the Work page. The first six with featured: true
+// fill "Recent work" on the home page. Each project gets a page at #/work/<slug>.
 //
-//   cover:    thumbnail image for grids (optional; falls back to the first
-//             video's thumbnail, then a branded title card)
-//   parts:    one block per deliverable/campaign, rendered as
-//             "PROJECT 01 / 02…" sections like the Squarespace pages
-//   gallery:  photo projects (engagements, etc.)
-//   featured: true → shows in "Selected Work" on the home page
+//   cover    photo name from photos.js, or a path like 'images/work/x.jpg'
+//   pos      focal point of the cover when it's cropped to a tall card
+//   note     one line on the card
+//   parts    one block per film: video, details, story
+//   gallery  photos (they also appear on the Photo page)
 export const projects = [
   {
     slug: 'durasilk',
     name: 'DuraSilk',
     category: 'businesses',
     featured: true,
+    cover: 'durasilk-2faced',
+    pos: '34% 50%',
+    note: 'Launch films and ad creative',
     services: ['Brand Video', 'Product Launch', 'Ad Creative'],
-    tagline: 'Luxury performance salon wear for professional stylists, Kent, Ohio.',
+    tagline: 'Luxury performance salon wear for professional stylists. Kent, Ohio.',
     client:
       "DuraSilk Ltd is an Ohio-based brand specializing in high-quality salon wear: capes, aprons, robes, and professional tools designed for salon stylists. Founded in 2007, they've built a reputation for durability, style, and innovation in the professional haircare industry. They came to GET Media needing cinematic product launch content and ad creative that matched the premium feel of their brand.",
-    cover: '',
     parts: [
       {
         title: '2Faced Collection Launch',
-        subtitle: 'Brand Video · Ad Creative · Product Launch',
-        video: { youtube: '' }, // ← "2Faced Hype Video | GET Media Productions"
+        video: { youtube: 'OZO_m19AOmc', poster: 'durasilk-2faced' },
         details: [
           ['Deliverables', '1 hero launch video, 10 short-form ad videos'],
-          ['Platforms', 'Instagram, Website, Facebook Ads'],
-          ['Shoot Days', '2 days'],
-          ['Cameras', 'Sony A7IV · Canon C70'],
+          ['Platforms', 'Instagram, website, Facebook Ads'],
+          ['Shoot days', '2 days'],
+          ['Cameras', 'Sony A7IV, Canon C70'],
         ],
         story:
-          'We worked directly with the DuraSilk team to concept and produce launch content for their 2Faced Collection, a new product line targeting professional salon stylists. Over two shoot days we produced a hero launch video and 10 short-form ad videos built specifically for Instagram, the DuraSilk website, and a Facebook ad campaign. Every deliverable was built with its placement in mind: scroll-stopping for social, conversion-focused for ads.',
+          'We worked directly with the DuraSilk team to concept and produce launch content for their 2Faced Collection, a new product line for professional salon stylists. Every deliverable was built with its placement in mind: scroll-stopping for social, conversion-focused for ads.',
       },
       {
         title: 'Moulin Rouge Launch',
-        subtitle: 'Hero Video · Ad Creative · Website',
-        video: { vimeo: '' }, // ← "Moulin Rouge Hype Trailer | Durasilk"
+        video: { vimeo: '1209338189' },
         details: [
           ['Deliverables', '1 hero website video, short-form Facebook ad videos'],
           ['Platforms', 'Website, Facebook Ads'],
-          ['Shoot Days', '1 day'],
+          ['Shoot days', '1 day'],
           ['Cameras', 'Canon C70'],
         ],
         story:
-          "For the Moulin Rouge collection, we produced a hero video built to anchor DuraSilk's website alongside short-form ad creative for Facebook. Shot in a single day on the Canon C70, the content was crafted to communicate the collection's aesthetic and drive traffic directly to the product pages.",
+          "A hero video built to anchor DuraSilk's website, alongside short-form ad creative for Facebook, all shot in a single day. It communicates the collection's aesthetic and sends traffic directly to the product pages.",
       },
     ],
   },
   {
-    slug: 'new-berlin-brewing',
-    name: 'New Berlin Brewing Company',
+    slug: 'greater-cleveland-sports-commission',
+    name: 'Freezefest Volleyball',
     category: 'businesses',
     featured: true,
-    services: ['Brand Video'],
-    tagline: '',
-    client: '',
-    parts: [{ title: 'Brand Film', subtitle: 'Brand Video', video: {}, details: [], story: '' }],
+    cover: 'freezefest-014',
+    pos: '50% 30%',
+    note: 'Greater Cleveland Sports Commission',
+    services: ['Event Coverage', 'Photography'],
+    tagline: 'Event recap for the Greater Cleveland Sports Commission. Cleveland, Ohio.',
+    client:
+      'The Greater Cleveland Sports Commission attracts, creates, and manages sporting events that support the local economy and community. They came to GET Media needing event coverage of Freezefest Volleyball, their annual winter volleyball tournament.',
+    parts: [
+      {
+        title: 'Freezefest recap',
+        video: { vimeo: '1207207307', poster: 'freezefest-026' },
+        details: [
+          ['Deliverables', '1 recap video, photos'],
+          ['Platforms', 'Instagram'],
+          ['Shoot days', '1 day'],
+          ['Cameras', 'Sony FX3'],
+        ],
+        story: 'We travelled to Cleveland to film and photograph the tournament, then cut a highlight reel and a photo set around its best moments.',
+      },
+    ],
+    gallery: ['freezefest-014', 'freezefest-026', 'freezefest-060', 'freezefest-091', 'freezefest-065', 'freezefest-023'],
   },
   {
     slug: 'equilibrium-pilates',
     name: 'Equilibrium Pilates',
     category: 'businesses',
     featured: true,
-    services: ['Brand Video'],
-    tagline: '',
+    cover: 'eq-042',
+    pos: '50% 50%',
+    note: 'Event film, photo, and social content',
+    services: ['Event Video', 'Photography', 'Social Content'],
+    tagline: 'A Pilates studio hosting a special on-location session.',
     client: '',
-    parts: [{ title: 'Brand Film', subtitle: 'Brand Video', video: {}, details: [], story: '' }],
+    parts: [{ title: 'Event recap', video: { vimeo: '1207935982', poster: 'eq-006' }, details: [], story: '' }],
+    gallery: ['eq-006', 'eq-015', 'eq-023', 'eq-042', 'eq-052', 'eq-058', 'eq-117', 'eq-099'],
   },
   {
-    slug: 'petit-auto-wash',
-    name: 'Petit Auto Wash',
+    slug: 'soap-box-derby',
+    name: 'Soap Box Derby',
     category: 'businesses',
-    services: ['Commercial'],
-    tagline: '',
-    client: '',
-    parts: [{ title: 'Commercial', subtitle: 'Commercial', video: {}, details: [], story: '' }],
+    featured: true,
+    cover: 'derby-05',
+    pos: '54% 50%',
+    note: 'Event photography in Akron',
+    services: ['Event Coverage', 'Photography', 'Documentary'],
+    tagline: 'Race day coverage. Akron, Ohio.',
+    client:
+      'What started in 1933 with a group of boys racing homemade cars in Dayton has grown into a tradition celebrated across nine decades. Soap Box Derby came to GET Media needing event photography and a documentary capturing the spirit and history of the competition.',
+    gallery: ['derby-11', 'derby-24', 'derby-28', 'derby-49', 'derby-71', 'derby-50', 'derby-05', 'derby-07', 'derby-08', 'derby-10'],
   },
   {
-    slug: 'greater-cleveland-sports-commission',
-    name: 'Greater Cleveland Sports Commission',
+    slug: 'new-berlin-brewing',
+    name: 'New Berlin Brewing',
     category: 'businesses',
-    services: ['Event Coverage'],
-    tagline: '',
-    client: '',
-    parts: [{ title: 'Event Recap', subtitle: 'Event Coverage', video: {}, details: [], story: '' }],
-  },
-  {
-    slug: 'brittney-keith',
-    name: 'Brittney & Keith',
-    category: 'weddings',
-    services: ['Wedding Film'],
-    tagline: '',
-    parts: [{ title: 'Wedding Film', subtitle: 'Wedding Film', video: {}, details: [], story: '' }],
+    featured: true,
+    cover: 'newberlin-hat',
+    pos: '50% 50%',
+    note: 'Founders interviews',
+    services: ['Brand Video', 'Event Coverage'],
+    tagline: 'Brewed for the community that built it. North Canton, Ohio.',
+    client:
+      "New Berlin Brewing Co. is a North Canton brewery and restaurant serving craft beer and modern German fare, with a name that pays homage to the town's original identity. They came to GET Media needing authentic client testimonials and event coverage of their annual Oktoberfest.",
+    parts: [
+      {
+        title: 'Founders interviews',
+        video: { vimeo: '1207096459', poster: 'newberlin-3' },
+        details: [
+          ['Deliverables', '1 hero video'],
+          ['Platforms', 'Instagram, website'],
+          ['Shoot days', '1 day'],
+          ['Cameras', 'Sony FX3, Sony A7IV'],
+        ],
+        story: 'In one day we produced a hero video highlighting their Founders Program, built for Instagram and the New Berlin website to draw people into the brewery.',
+      },
+    ],
+    stills: ['newberlin-1', 'newberlin-2', 'newberlin-3', 'newberlin-4', 'newberlin-5'],
   },
   {
     slug: 'madison-jamie',
     name: 'Madison & Jamie',
     category: 'weddings',
+    featured: true,
+    cover: 'madison-jamie',
+    pos: '50% 50%',
+    note: 'Wedding film',
     services: ['Wedding Film'],
-    tagline: '',
-    parts: [{ title: 'Wedding Film', subtitle: 'Wedding Film', video: {}, details: [], story: '' }],
+    parts: [{ title: 'Madison & Jamie', video: { youtube: 'Ipj4WwDYfuM', poster: 'madison-jamie' }, details: [], story: '' }],
   },
   {
-    slug: 'jenna-james',
-    name: 'Jenna & James',
+    slug: 'brittney-keith',
+    name: 'Brittney & Keith',
     category: 'weddings',
-    featured: true,
-    services: ['Engagement Photography'],
-    tagline: '',
-    cover: 'images/work/jenna-james.jpg',
-    gallery: ['images/work/jenna-james.jpg'],
+    cover: 'brittney-keith',
+    pos: '50% 50%',
+    note: 'Wedding film',
+    services: ['Wedding Film'],
+    parts: [{ title: 'Brittney & Keith', video: { youtube: 'rQ5X43dbN1M', poster: 'brittney-keith' }, details: [], story: '' }],
   },
   {
     slug: 'errol-kennedy',
     name: 'Errol & Kennedy',
     category: 'weddings',
-    services: ['Engagement Photography'],
-    tagline: '',
     cover: 'images/work/errol-kennedy.jpg',
+    pos: '58% 50%',
+    note: 'Engagement photography',
+    services: ['Engagement Photography'],
     gallery: ['images/work/errol-kennedy.jpg'],
   },
   {
-    slug: 'message-failed',
-    name: 'Message Failed',
-    category: 'films',
-    services: ['Short Film'],
-    tagline: 'An original short film by GET Media Productions.',
-    parts: [{ title: 'Message Failed', subtitle: 'Short Film', video: {}, details: [], story: '' }],
+    slug: 'jenna-james',
+    name: 'Jenna & James',
+    category: 'weddings',
+    cover: 'images/work/jenna-james.jpg',
+    pos: '55% 50%',
+    note: 'Engagement photography',
+    services: ['Engagement Photography'],
+    gallery: ['images/work/jenna-james.jpg'],
   },
+]
+
+// Original films. Add a video ({ youtube } or { vimeo }) and the title becomes playable.
+export const films = [
+  { name: 'Wingman Down', kind: 'Nature documentary', award: 'Best Documentary Short, F3 Queen City Film Festival 2026', video: {} },
+  { name: 'Message Failed', kind: 'Romantic comedy short', video: {} },
+  { name: 'Rosewood', kind: 'Horror short', video: {} },
+  { name: 'Bodie', kind: 'Comedy short', video: {} },
+]
+
+export const team = [
+  { name: 'Gracie Ford', role: 'Videographer, editor, photographer', photo: 'team-gracie' },
+  { name: 'Emma Haupt', role: 'Editor, videographer', photo: 'team-emma', pos: '45% 40%' },
+  { name: 'TJ Laryea', role: 'Photographer, videographer', photo: 'team-tj', pos: '45% 50%' },
+  { name: 'Derek Galperin', role: 'Head of photography', photo: 'team-derek' },
+  { name: 'Sarah Faour', role: 'Social media director', photo: 'team-sarah' },
 ]
 
 export const clients = [
@@ -204,6 +267,7 @@ export const clients = [
   { name: 'Raptor Hallow Sanctuary', logo: 'images/clients/raptor-hallow.png', light: true },
   { name: 'Greater Cleveland Sports Commission' },
   { name: 'Petit Auto Wash' },
+  { name: 'Soap Box Derby' },
 ]
 
 export const services = [

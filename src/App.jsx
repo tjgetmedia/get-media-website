@@ -1,80 +1,57 @@
-import { useEffect, useState, useCallback } from 'react'
-import { useRoute } from './router.jsx'
-import { projects, categories } from './data/site.js'
+import { useEffect, useState } from 'react'
+import { Link, useRoute } from './router.jsx'
+import { categories, projects } from './data/site.js'
 import Nav from './components/Nav.jsx'
 import Footer from './components/Footer.jsx'
-import StickyCTA from './components/StickyCTA.jsx'
-import MediaModal from './components/MediaModal.jsx'
+import Lightbox from './components/Lightbox.jsx'
 import Home from './pages/Home.jsx'
-import Portfolio from './pages/Portfolio.jsx'
+import Work from './pages/Work.jsx'
+import Photo from './pages/Photo.jsx'
+import Video from './pages/Video.jsx'
 import Project from './pages/Project.jsx'
 import Services from './pages/Services.jsx'
 import About from './pages/About.jsx'
 import ContactPage from './pages/ContactPage.jsx'
-import NotFound from './pages/NotFound.jsx'
 
-const TITLE = 'GET Media Productions'
+const NotFound = () => (
+  <section className="wrap page">
+    <h1 className="h1">Page not found</h1>
+    <p className="lead">That page moved or never existed.</p>
+    <Link to="/work" className="btn btn--dark">See our work</Link>
+  </section>
+)
 
 export default function App() {
   const path = useRoute()
-  const [media, setMedia] = useState(null)
-  const openMedia = useCallback((m) => setMedia(m), [])
-  const closeMedia = useCallback(() => setMedia(null), [])
-
+  const [view, setView] = useState(null)
   const [, section, slug] = path.split('/')
-  let page
-  let title = `${TITLE} | Video & Photo Production in Kent, Ohio`
 
-  if (path === '/') page = <Home />
-  else if (section === 'portfolio') {
-    const cat = categories.find((c) => c.slug === slug) || null
-    page = <Portfolio category={cat} />
-    title = `${cat ? cat.title : 'Portfolio'} | ${TITLE}`
-  } else if (section === 'work') {
-    const p = projects.find((x) => x.slug === slug)
-    page = p ? <Project project={p} onOpen={openMedia} /> : <NotFound />
-    if (p) title = `${p.name} | ${TITLE}`
-  } else if (section === 'services') {
-    page = <Services />
-    title = `Services | ${TITLE}`
-  } else if (section === 'about') {
-    page = <About />
-    title = `About | ${TITLE}`
-  } else if (section === 'contact') {
-    page = <ContactPage />
-    title = `Contact | ${TITLE}`
-  } else page = <NotFound />
+  const project = section === 'work' && slug && projects.find((p) => p.slug === slug)
+  const cat = section === 'portfolio' && categories.find((c) => c.slug === slug)
+  const pages = {
+    '': [<Home setView={setView} />],
+    work: slug ? (project ? [<Project project={project} setView={setView} />, project.name] : null) : [<Work />, 'Work'],
+    // Old links from the previous site keep working.
+    portfolio: slug === 'films' ? [<Video setView={setView} />, 'Video'] : [<Work category={cat || undefined} />, cat ? cat.title : 'Work'],
+    photo: [<Photo setView={setView} />, 'Photo'],
+    video: [<Video setView={setView} />, 'Video'],
+    services: [<Services />, 'Services'],
+    about: [<About />, 'About'],
+    contact: [<ContactPage />, 'Contact'],
+  }
+  const [page, title] = pages[section] || [<NotFound />, 'Page not found']
 
   useEffect(() => {
-    document.title = title
-  }, [title])
-
-  // Fade-up on scroll for anything with .reveal (re-scans on page change).
-  useEffect(() => {
-    const io = new IntersectionObserver(
-      (es) =>
-        es.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add('is-visible')
-            io.unobserve(e.target)
-          }
-        }),
-      { rootMargin: '0px 0px -6% 0px' }
-    )
-    const id = requestAnimationFrame(() => document.querySelectorAll('.reveal').forEach((el) => io.observe(el)))
-    return () => {
-      cancelAnimationFrame(id)
-      io.disconnect()
-    }
-  }, [path])
+    document.title = title ? `${title} | GET Media Productions` : 'GET Media Productions | Video & Photo Production in Kent, Ohio'
+    setView(null)
+  }, [title, path])
 
   return (
     <>
-      <Nav path={path} />
-      <main key={path} className="page">{page}</main>
-      <Footer />
-      <StickyCTA hidden={section === 'contact'} />
-      <MediaModal media={media} onClose={closeMedia} />
+      <Nav path={section === 'portfolio' ? '/work' : path} />
+      <main key={path}>{page}</main>
+      <Footer onContact={section === 'contact'} />
+      <Lightbox view={view} setView={setView} />
     </>
   )
 }

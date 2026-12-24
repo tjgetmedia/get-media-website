@@ -40,7 +40,7 @@ export default function ContactForm() {
             ? "We'll be in touch within two business days."
             : 'Your email app should have opened with your details filled in. Hit send and we will take it from there.'}
         </p>
-        <button className="btn btn--outline" onClick={() => setStatus('idle')}>Send another</button>
+        <button className="btn btn--line" onClick={() => setStatus('idle')}>Send another</button>
       </div>
     )
   }
@@ -72,7 +72,7 @@ export default function ContactForm() {
       {status === 'error' && (
         <p className="form__error" role="alert">Something went wrong. Email us at <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
       )}
-      <button className="btn btn--gold btn--full" disabled={status === 'sending'}>{status === 'sending' ? 'Sending…' : 'Submit'}</button>
+      <button className="btn btn--dark btn--full" disabled={status === 'sending'}>{status === 'sending' ? 'Sending…' : 'Send inquiry'}</button>
     </form>
   )
 }

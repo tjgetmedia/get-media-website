@@ -1,25 +1,20 @@
 import { clients } from '../data/site.js'
 
-export default function Clients() {
-  const row = (hidden) =>
-    clients.map((c, i) => (
-      <li key={`${hidden}-${i}`} className="clients__item" aria-hidden={hidden || undefined}>
-        {c.logo ? (
-          <img src={c.logo} alt={hidden ? '' : c.name} className={`clients__logo ${c.light ? 'clients__logo--light' : ''}`} loading="lazy" />
-        ) : (
-          <span className="clients__word">{c.name}</span>
-        )}
+const Row = ({ copy }) => (
+  <ul className="logos__row" aria-hidden={copy || undefined}>
+    {clients.map((c) => (
+      <li key={c.name}>
+        {c.logo ? <img src={c.logo} alt={copy ? '' : c.name} className={c.light ? 'is-light' : ''} /> : <span>{c.name}</span>}
       </li>
-    ))
+    ))}
+  </ul>
+)
+
+export default function Clients() {
   return (
-    <section className="clients" aria-label="Previous clients">
-      <h2 className="section-title reveal">Previous Clients</h2>
-      <div className="clients__track">
-        <ul className="clients__row">
-          {row(false)}
-          {row(true)}
-        </ul>
-      </div>
+    <section className="logos" aria-labelledby="trusted">
+      <h2 id="trusted" className="logos__title">Trusted by</h2>
+      <div className="logos__track"><Row /><Row copy /></div>
     </section>
   )
 }

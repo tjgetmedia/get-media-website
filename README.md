@@ -14,22 +14,31 @@ It uses Vite and React, has no UI framework, and deploys to GitHub Pages automat
 
 URLs use `#/` so every page works on GitHub Pages with no server setup and survives a refresh.
 
+## Before you cancel Squarespace
+
+Most photos still load from your Squarespace account. Save them into this project first:
+
+```bash
+npm install
+npm run pull-photos
+```
+
+Then commit and push. After that the site no longer depends on Squarespace.
+
 ## Edit content (no coding needed)
 
 Everything lives in **`src/data/site.js`**.
 
-**Add a client project:** copy a block in `projects`, give it a unique `slug` (that becomes its URL), and fill in:
-- `category`: `businesses`, `weddings` or `films`
-- `services`: the gold line under the title, e.g. `['Brand Video', 'Ad Creative']`
-- `tagline` and `client`: the subtitle and "The Client" paragraph
-- `parts`: one block per deliverable. Two or more parts show the "PROJECT 01 / 02" headers like the DuraSilk page. Each part has `video`, `details` (the gold label list), and `story` ("The Work")
-- `gallery`: a list of photos for photo projects
-- `featured: true` shows the project in "Selected Work" on the home page
-
-**Videos:** `video: { youtube: 'ID' }` or `video: { vimeo: '123456789' }`. For an unlisted Vimeo link (`vimeo.com/123456789/ab12cd34ef`), add `hash: 'ab12cd34ef'`.
-Project cards use the first video's thumbnail automatically, or set `cover: 'images/work/file.jpg'`.
-
-Anything without a video yet shows a gold "Film coming soon" title card.
+| To do this | Change this |
+|---|---|
+| Change the hero photos | `home.slides` (`pos` is the focal point when cropped) |
+| Change the headline or stats | `home.headline`, `home.stats` |
+| Add a project | Copy a block in `projects`. `featured: true` puts it on the home page (first six) |
+| Add photos | Put files in `public/images/work/`, list their paths in a project's `gallery`. They show on the Photo page too |
+| Add a video | `video: { youtube: 'ID' }` or `{ vimeo: 'ID' }`, with an optional `poster` photo |
+| Make an original film playable | Fill in its `video` in `films` |
+| Add a client logo | Transparent PNG in `public/images/clients/`, then `logo:` in `clients` |
+| Team | `team` |
 
 ## Make the contact form deliver to your inbox
 
@@ -66,16 +75,3 @@ npm run build    # production build in dist/
    `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`, and add a `www` CNAME to `<your-username>.github.io`.
 
 Before you switch DNS, make sure your email (MX records) is copied over so mail keeps working.
-
-## Structure
-
-```
-src/
-  data/site.js        ← all content
-  pages/              ← Home, Portfolio, Project, Services, About, Contact
-  components/         ← shared pieces (nav, footer, video player, cards, form)
-  router.jsx          ← tiny hash router (no extra dependencies)
-  styles.css          ← brand tokens at the top (charcoal, gold, fonts)
-public/images/        ← logo, client logos, team and project photos
-.github/workflows/    ← auto-deploy to GitHub Pages
-```

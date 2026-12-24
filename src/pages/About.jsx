@@ -1,53 +1,33 @@
-import { reasons, site } from '../data/site.js'
-import PageHero from '../components/PageHero.jsx'
-import Clients from '../components/Clients.jsx'
-import CTA from '../components/CTA.jsx'
+import { reasons, team } from '../data/site.js'
+import { photo, srcSet } from '../data/photos.js'
 
 export default function About() {
   return (
-    <>
-      <PageHero title="About" sub={`A production team based in ${site.location}.`} />
-
-      <section className="about">
-        <div className="container about__grid">
-          <div className="about__photo reveal">
-            <img src="images/team.jpg" alt="A GET Media shooter filming on location with a cinema camera" />
-          </div>
-          <div className="reveal" style={{ '--d': '120ms' }}>
-            <h2 className="kicker kicker--left">Who We Are</h2>
-            <p className="lead">
-              GET Media Productions is a full-service video and photo production company based in {site.location}. We work
-              with businesses, brands, and couples across {site.region}, from launch campaigns and event coverage to wedding
-              films.
-            </p>
-            <p>
-              We're a small, hands-on crew with cinema cameras, lighting, audio, and drone. Every project starts with a
-              conversation about what it's for, and the same people you meet on the first call are the ones on set and in the
-              edit.
-            </p>
-          </div>
-        </div>
+    <div className="page">
+      <section className="wrap">
+        <h1 className="h1">About</h1>
+        <p className="lead">
+          A small, hands-on crew with cinema cameras, lighting, audio, and drone. The people on your first call are the
+          ones on set and in the edit.
+        </p>
+        <img className="wide" src={photo('derby-crew', 2500)} srcSet={srcSet('derby-crew')} sizes="100vw" alt="A GET Media camera operator filming with a support rig at the Soap Box Derby" />
       </section>
-
-      <section className="why why--plain">
-        <div className="container container--mid">
-          <h2 className="section-title reveal">What You Can Expect</h2>
-          <ol className="why__list why__list--two">
-            {reasons.map((r, i) => (
-              <li className="reveal" key={r.title} style={{ '--d': `${(i % 2) * 80}ms` }}>
-                <span className="why__num">{i + 1}</span>
-                <div>
-                  <h3>{r.title}</h3>
-                  <p>{r.copy}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
+      <section className="wrap block">
+        <h2 className="h2">The team</h2>
+        <ul className="team">
+          {team.map((t) => (
+            <li key={t.name}>
+              <img src={photo(t.photo, 1000)} srcSet={srcSet(t.photo)} sizes="(max-width: 640px) 90vw, 40vw" alt={t.name} loading="lazy" style={{ objectPosition: t.pos }} />
+              <h3>{t.name}</h3>
+              <p>{t.role}</p>
+            </li>
+          ))}
+        </ul>
       </section>
-
-      <Clients />
-      <CTA />
-    </>
+      <section className="wrap block">
+        <h2 className="h2">Why brands work with us</h2>
+        <dl className="svc">{reasons.map((r) => <div key={r.title}><dt>{r.title.replace(/\.$/, '')}</dt><dd>{r.copy}</dd></div>)}</dl>
+      </section>
+    </div>
   )
 }
