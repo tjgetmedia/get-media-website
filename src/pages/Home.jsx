@@ -7,10 +7,22 @@ import Card from '../components/Card.jsx'
 import VideoTile from '../components/VideoTile.jsx'
 
 export default function Home({ setView }) {
-  const reel = { video: home.feature.video, title: home.feature.title }
+  const f = home.feature
+  const film = { video: f.video, title: f.title }
   return (
     <>
       <Hero />
+      <section className="dark reel">
+        <div className="wrap">
+          <h2 className="h2">{f.heading}</h2>
+          <VideoTile big {...film} onPlay={() => setView({ items: [film], i: 0 })} />
+          <div className="reel__foot">
+            <h3>{f.title}</h3>
+            <p>{f.note}</p>
+            <Link to={`/work/${f.page}`} className="more">About the film</Link>
+          </div>
+        </div>
+      </section>
       <section className="how wrap">
         <div>
           <h2 className="h2">{home.workTitle}</h2>
@@ -30,13 +42,6 @@ export default function Home({ setView }) {
           <Link to="/work" className="more">See all work</Link>
         </div>
         <div className="cards">{projects.filter((p) => p.featured).slice(0, 6).map((p) => <Card key={p.slug} project={p} />)}</div>
-      </section>
-
-      <section className="dark reel">
-        <div className="wrap">
-          <h2 className="h2 h2--big">{home.feature.heading}</h2>
-          <VideoTile big {...reel} onPlay={() => setView({ items: [reel], i: 0 })} />
-        </div>
       </section>
 
       <section className="monthly">

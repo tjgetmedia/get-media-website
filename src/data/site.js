@@ -29,7 +29,16 @@ export const site = {
 
 export const home = {
   headline: ['Your story,', 'told like it', 'matters.'],
-  feature: { heading: 'The reel', title: 'GET Media Productions showreel', video: { vimeo: '1207093492', poster: 'https://i.ytimg.com/vi/AUWTdXhbiaw/maxresdefault.jpg' } },
+  // The big video on Home (right under the hero) and at the top of the Video page.
+  feature: {
+    heading: 'Featured film',
+    title: 'Wingman Down',
+    note: 'Best Documentary Short, F3 Queen City Film Festival 2026',
+    page: 'wingman-down',
+    video: { vimeo: '1207254344', poster: 'images/projects/wingman-owl.jpg' },
+  },
+  // Shown first under "Client work" on the Video page.
+  reel: { title: 'GET Media showreel', note: '32-second cut', video: { vimeo: '1207093492' } },
   workTitle: 'How we work',
   intro:
     "We're a full-service video and photo crew based in Kent, Ohio. We plan every shoot around where the work has to perform, then the same people you met on the first call show up, film it, and edit it.",
@@ -42,12 +51,12 @@ export const home = {
   // Rotating hero photos. `work` links the caption to a project page.
   // `pos` is the focal point, so the subject stays in frame on phones.
   slides: [
-    { photo: 'eq-042', name: 'Equilibrium Pilates', work: 'equilibrium-pilates', pos: '50% 40%' },
-    { photo: 'images/projects/petit-9.jpg', name: 'Petit Auto Wash', work: 'petit-auto-wash', pos: '48% 40%' },
+    { photo: 'images/projects/clearview-105.jpg', name: 'Clearview Golf Club', work: 'clearview-golf', pos: '63% 30%' },
+    { photo: 'images/projects/errol-wedding-1973.jpg', name: 'Errol & Kennedy', work: 'errol-kennedy-wedding', pos: '78% 30%' },
     { photo: 'derby-05', name: 'Soap Box Derby', work: 'soap-box-derby', pos: '55% 30%' },
     { photo: 'durasilk-2faced', name: 'DuraSilk', work: 'durasilk', pos: '36% 40%' },
-    { photo: 'freezefest-060', name: 'Freezefest Volleyball', work: 'greater-cleveland-sports-commission', pos: '48% 30%' },
-    { photo: 'images/work/errol-kennedy.jpg', name: 'Errol & Kennedy', work: 'errol-kennedy', pos: '55% 40%' },
+    { photo: 'images/projects/petit-9.jpg', name: 'Petit Auto Wash', work: 'petit-auto-wash', pos: '48% 40%' },
+    { photo: 'eq-042', name: 'Equilibrium Pilates', work: 'equilibrium-pilates', pos: '50% 40%' },
   ],
 }
 
@@ -78,9 +87,11 @@ export const categories = [
 ]
 
 // ─── Projects ────────────────────────────────────────────────
-// Order here = order on the Work page. The first six with featured: true
-// fill "Recent work" on the home page. Each project gets a page at #/work/<slug>.
+// Projects sort themselves newest first by `date`, everywhere on the site.
+// The newest six with featured: true fill "Recent work" on the home page.
+// Each project gets a page at #/work/<slug>.
 //
+//   date     when it was shot or released, YYYY-MM-DD (not shown to visitors)
 //   cover    photo name from photos.js, or a path like 'images/work/x.jpg'
 //   pos      focal point of the cover when it's cropped to a tall card
 //   note     one line on the card
@@ -91,9 +102,10 @@ export const categories = [
 export const projects = [
   {
     slug: 'durasilk',
+    date: '2026-07-12',
+    featured: true,
     name: 'DuraSilk',
     category: 'businesses',
-    featured: true,
     cover: 'durasilk-2faced',
     pos: '34% 50%',
     note: 'Launch films and ad creative',
@@ -136,9 +148,10 @@ export const projects = [
   },
   {
     slug: 'petit-auto-wash',
+    date: '2026-04-23',
+    featured: true,
     name: 'Petit Auto Wash',
     category: 'businesses',
-    featured: true,
     cover: 'images/projects/petit-9.jpg',
     pos: '48% 50%',
     note: 'Commercial photography',
@@ -149,9 +162,9 @@ export const projects = [
   },
   {
     slug: 'greater-cleveland-sports-commission',
+    date: '2025-12-07',
     name: 'Freezefest Volleyball',
     category: 'businesses',
-    featured: true,
     cover: 'freezefest-014',
     pos: '50% 30%',
     note: 'Greater Cleveland Sports Commission',
@@ -176,9 +189,9 @@ export const projects = [
   },
   {
     slug: 'equilibrium-pilates',
+    date: '2025-07-20',
     name: 'Equilibrium Pilates',
     category: 'businesses',
-    featured: true,
     cover: 'eq-042',
     pos: '50% 50%',
     note: 'Event film, photo, and social content',
@@ -190,9 +203,10 @@ export const projects = [
   },
   {
     slug: 'soap-box-derby',
+    date: '2026-07-18',
+    featured: true,
     name: 'Soap Box Derby',
     category: 'businesses',
-    featured: true,
     cover: 'derby-05',
     pos: '54% 50%',
     note: 'Event photography in Akron',
@@ -204,6 +218,7 @@ export const projects = [
   },
   {
     slug: 'new-berlin-brewing',
+    date: '2025-09-27',
     name: 'New Berlin Brewing',
     category: 'businesses',
     cover: 'images/projects/oktoberfest-1049.jpg',
@@ -237,19 +252,26 @@ export const projects = [
   },
   {
     slug: 'clearview-golf',
+    date: '2026-09-11',
+    featured: true,
     name: 'Clearview Golf Club',
     category: 'businesses',
     cover: 'images/projects/clearview-177.jpg',
     pos: '50% 50%',
-    note: 'Event photography in East Canton',
-    services: ['Event Coverage', 'Photography'],
-    tagline: 'A day of speakers, instruction, and golf. East Canton, Ohio.',
+    note: 'Event films and photography',
+    services: ['Event Film', 'Event Coverage', 'Photography'],
+    tagline: "The Clearview Women's Leadership Academy. East Canton, Ohio.",
     client:
-      'World War II veteran William Powell opened Clearview in 1946, and the course still runs a free golf program for women veterans. We covered a September 2026 event there from the first speech to the last putt.',
+      "World War II veteran William Powell opened Clearview in 1946, and the course still runs a free golf program for women veterans. We covered its Women's Leadership Academy in September 2026, from the first speech to the last putt.",
+    parts: [
+      { title: 'Event recap', video: { vimeo: '1257721704', poster: 'images/projects/clearview-134.jpg' }, details: [], story: '' },
+      { title: 'Sizzle reel', video: { vimeo: '1257721705', poster: 'https://i.vimeocdn.com/video/2241416857-fa116d668d315c1923b579e07af8f110634f08135c88ef633ac50891e6cea805-d_1920x1080' }, details: [], story: '' },
+    ],
     gallery: ['images/projects/clearview-105.jpg', 'images/projects/clearview-177.jpg', 'images/projects/clearview-51.jpg', 'images/projects/clearview-187.jpg', 'images/projects/clearview-72.jpg', 'images/projects/clearview-134.jpg', 'images/projects/clearview-83.jpg', 'images/projects/clearview-210.jpg', 'images/projects/clearview-62.jpg', 'images/projects/clearview-156.jpg', 'images/projects/clearview-115.jpg'],
   },
   {
     slug: 'wizards-in-the-woods',
+    date: '2025-10-18',
     name: 'Wizards in the Woods',
     category: 'businesses',
     cover: 'images/projects/wizards-15.jpg',
@@ -263,9 +285,9 @@ export const projects = [
   },
   {
     slug: 'madison-jamie',
+    date: '2025-04-02',
     name: 'Madison & Jamie',
     category: 'weddings',
-    featured: true,
     cover: 'madison-jamie',
     pos: '50% 50%',
     note: 'Wedding film',
@@ -274,6 +296,7 @@ export const projects = [
   },
   {
     slug: 'brittney-keith',
+    date: '2025-04-01',
     name: 'Brittney & Keith',
     category: 'weddings',
     cover: 'brittney-keith',
@@ -284,16 +307,20 @@ export const projects = [
   },
   {
     slug: 'delaney-nathan',
+    date: '2026-10-02',
+    featured: true,
     name: 'Delaney & Nathan',
     category: 'weddings',
-    cover: 'https://vumbnail.com/1235396731_large.jpg',
+    cover: 'https://i.vimeocdn.com/video/2211631476-5ce9c8c7d9cb402f70ed7c71607add97ad4425586990a9e4c592a9bcc9277e4c-d_1920x1080',
     pos: '50% 50%',
     note: 'Wedding film',
     services: ['Wedding Film'],
-    parts: [{ title: 'Delaney & Nathan', video: { vimeo: '1242258872' }, details: [], story: '' }],
+    parts: [{ title: 'Delaney & Nathan', video: { vimeo: '1242258872', poster: 'https://i.vimeocdn.com/video/2211631476-5ce9c8c7d9cb402f70ed7c71607add97ad4425586990a9e4c592a9bcc9277e4c-d_1920x1080' }, details: [], story: '' }],
   },
   {
     slug: 'errol-kennedy-wedding',
+    date: '2026-08-01',
+    featured: true,
     name: 'Errol & Kennedy, married',
     category: 'weddings',
     cover: 'images/projects/errol-wedding-2017.jpg',
@@ -304,6 +331,7 @@ export const projects = [
   },
   {
     slug: 'andy-raia',
+    date: '2026-02-22',
     name: 'Andy & Raia',
     category: 'weddings',
     cover: 'images/projects/andy-raia-7432.jpg',
@@ -314,6 +342,7 @@ export const projects = [
   },
   {
     slug: 'errol-kennedy',
+    date: '2025-10-20',
     name: 'Errol & Kennedy, engaged',
     category: 'weddings',
     cover: 'images/work/errol-kennedy.jpg',
@@ -324,6 +353,7 @@ export const projects = [
   },
   {
     slug: 'jenna-james',
+    date: '2025-10-15',
     name: 'Jenna & James',
     category: 'weddings',
     cover: 'images/work/jenna-james.jpg',
@@ -334,6 +364,7 @@ export const projects = [
   },
   {
     slug: 'wingman-down',
+    date: '2026-05-01',
     name: 'Wingman Down',
     category: 'films',
     cover: 'images/projects/wingman-poster.jpg',
@@ -347,11 +378,12 @@ export const projects = [
       ['Written by', 'Reilly Hall'],
       ['Cinematography', 'TJ Laryea'],
     ],
-    parts: [{ title: 'Wingman Down', video: { vimeo: '1207254344', poster: 'images/projects/wingman-1.jpg' }, details: [], story: '' }],
-    stills: ['images/projects/wingman-poster.jpg', 'images/projects/wingman-2.jpg', 'images/projects/wingman-3.jpg', 'images/projects/wingman-4.jpg'],
+    parts: [{ title: 'Wingman Down', video: { vimeo: '1207254344', poster: 'images/projects/wingman-owl.jpg' }, details: [], story: '' }],
+    stills: ['images/projects/wingman-poster.jpg', 'images/projects/wingman-1.jpg', 'images/projects/wingman-2.jpg', 'images/projects/wingman-3.jpg', 'images/projects/wingman-4.jpg'],
   },
   {
     slug: 'message-failed',
+    date: '2026-06-01',
     name: 'Message Failed',
     category: 'films',
     cover: 'https://i.ytimg.com/vi/3WF_1J8wlzg/maxresdefault.jpg',
@@ -371,6 +403,7 @@ export const projects = [
   },
   {
     slug: 'rosewood',
+    date: '2025-10-04',
     name: 'Rosewood',
     category: 'films',
     cover: 'https://i.ytimg.com/vi/_K_ZkvD8BUM/maxresdefault.jpg',
@@ -380,7 +413,7 @@ export const projects = [
     tagline: 'A horror short made for the 48 Hour Film Festival.',
     parts: [{ title: 'Rosewood', video: { youtube: '_K_ZkvD8BUM' }, details: [], story: '' }],
   },
-]
+].sort((a, b) => b.date.localeCompare(a.date))
 
 // Original films. Add a video ({ youtube } or { vimeo }) and the title becomes playable.
 export const films = [

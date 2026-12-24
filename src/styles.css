@@ -152,6 +152,9 @@ main { min-height: 70vh; }
 .vid:hover .vid__frame img { transform: scale(1.03); }
 .vid__play { position: absolute; left: 16px; bottom: 16px; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 50%; background: #fff; color: var(--ink); transition: background-color .2s; }
 .vid:hover .vid__play { background: var(--gold); }
+.reel__foot { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 28px; margin-top: 24px; }
+.reel__foot :is(h2, h3) { font: 700 clamp(1.4rem, 2.6vw, 2.2rem)/1.1 var(--display); }
+.reel__foot p { flex: 1 1 260px; color: var(--gold); }
 .vid--big { margin-top: clamp(24px, 3vw, 42px); }
 .vid--big .vid__play { left: clamp(16px, 3vw, 40px); bottom: clamp(16px, 3vw, 40px); width: clamp(60px, 7vw, 96px); height: clamp(60px, 7vw, 96px); }
 .vid__text { display: grid; padding-top: 14px; line-height: 1.45; }

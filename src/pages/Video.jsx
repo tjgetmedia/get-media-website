@@ -12,7 +12,8 @@ const from = (cat) =>
   )
 
 export default function Video({ setView }) {
-  const reel = { video: home.feature.video, title: home.feature.title }
+  const f = home.feature
+  const film = { video: f.video, title: f.title }
   const grid = (items) => (
     <div className="vids">
       {items.map((x, i) => <VideoTile key={x.title + x.note} {...x} onPlay={() => setView({ items, i })} />)}
@@ -22,9 +23,14 @@ export default function Video({ setView }) {
     <div className="dark page">
       <section className="wrap">
         <h1 className="h1">Video</h1>
-        <VideoTile big {...reel} onPlay={() => setView({ items: [reel], i: 0 })} />
+        <VideoTile big {...film} onPlay={() => setView({ items: [film], i: 0 })} />
+        <div className="reel__foot">
+          <h2>{f.title}</h2>
+          <p>{f.note}</p>
+          <Link to={`/work/${f.page}`} className="more">About the film</Link>
+        </div>
       </section>
-      <section className="wrap block"><h2 className="h2">Client work</h2>{grid(from('businesses'))}</section>
+      <section className="wrap block"><h2 className="h2">Client work</h2>{grid([home.reel, ...from('businesses')])}</section>
       <section className="wrap block"><h2 className="h2">Weddings</h2>{grid(from('weddings'))}</section>
       <section className="wrap block">
         <h2 className="h2">Original films</h2>
