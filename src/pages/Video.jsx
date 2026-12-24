@@ -11,7 +11,7 @@ const from = (cat) =>
   )
 
 export default function Video({ setView }) {
-  const reel = { video: home.reel, title: 'GET Media Productions showreel' }
+  const reel = { video: home.feature.video, title: home.feature.title }
   const grid = (items) => (
     <div className="vids">
       {items.map((x, i) => <VideoTile key={x.title + x.note} {...x} onPlay={() => setView({ items, i })} />)}

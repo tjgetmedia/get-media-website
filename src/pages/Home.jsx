@@ -7,7 +7,7 @@ import Card from '../components/Card.jsx'
 import VideoTile from '../components/VideoTile.jsx'
 
 export default function Home({ setView }) {
-  const reel = { video: home.reel, title: 'GET Media Productions showreel' }
+  const reel = { video: home.feature.video, title: home.feature.title }
   return (
     <>
       <Hero />
@@ -34,7 +34,7 @@ export default function Home({ setView }) {
 
       <section className="dark reel">
         <div className="wrap">
-          <h2 className="h2 h2--big">The reel</h2>
+          <h2 className="h2 h2--big">{home.feature.heading}</h2>
           <VideoTile big {...reel} onPlay={() => setView({ items: [reel], i: 0 })} />
         </div>
       </section>

@@ -29,7 +29,9 @@ export const site = {
 
 export const home = {
   headline: ['Your story,', 'told like it', 'matters.'],
-  reel: { youtube: 'rsrkAN43WSU' },
+  // The big video on Home and Video. When you cut a real showreel, change the ID,
+  // the title, and the heading ('The reel').
+  feature: { heading: 'Featured film', title: 'DuraSilk hype video', video: { youtube: 'rsrkAN43WSU' } },
   workTitle: 'How we work',
   intro:
     "We're a full-service video and photo crew based in Kent, Ohio. We plan every shoot around where the work has to perform, then the same people you met on the first call show up, film it, and edit it.",
