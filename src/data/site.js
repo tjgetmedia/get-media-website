@@ -437,7 +437,7 @@ export const clients = [
   { name: 'New Berlin Brewing Company', logo: 'images/clients/new-berlin.png' },
   { name: 'Raptor Hallow Sanctuary', logo: 'images/clients/raptor-hallow.png', light: true },
   { name: 'Greater Cleveland Sports Commission', logo: 'images/clients/gcsc.png' },
-  { name: 'Petit Auto Wash' },
+  { name: 'Petit Auto Wash', logo: 'images/clients/PetitLogo.png' },
   { name: 'Soap Box Derby' },
   { name: 'Clearview Golf Club' },
 ]
