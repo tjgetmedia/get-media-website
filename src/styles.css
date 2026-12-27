@@ -119,7 +119,6 @@ main { min-height: 70vh; }
 .logos { padding-bottom: clamp(70px, 9vw, 130px); overflow: hidden; }
 .logos__title { text-align: center; font-weight: 500; font-size: 1.05rem; color: var(--soft); margin-bottom: 26px; }
 .logos__track { display: flex; width: max-content; animation: slide 40s linear infinite; }
-.logos:hover .logos__track { animation-play-state: paused; }
 .logos__row { display: flex; align-items: center; }
 .logos__row li { padding-inline: clamp(26px, 3.4vw, 54px); }
 .logos__row img { height: 62px; width: auto; max-width: none; }
