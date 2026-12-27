@@ -436,7 +436,7 @@ export const clients = [
   { name: 'Equilibrium Pilates', logo: 'images/clients/eq-pilates.png' },
   { name: 'New Berlin Brewing Company', logo: 'images/clients/new-berlin.png' },
   { name: 'Raptor Hallow Sanctuary', logo: 'images/clients/raptor-hallow.png', light: true },
-  { name: 'Greater Cleveland Sports Commission' },
+  { name: 'Greater Cleveland Sports Commission', logo: 'images/clients/gcsc.png' },
   { name: 'Petit Auto Wash' },
   { name: 'Soap Box Derby' },
   { name: 'Clearview Golf Club' },
