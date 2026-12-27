@@ -46,8 +46,8 @@ export const clients = [
   { name: 'Equilibrium Pilates', logo: 'images/clients/eq-pilates.png', tone: 'dark' },
   { name: 'New Berlin Brewing Company', logo: 'images/clients/new-berlin.png', tone: 'dark' },
   { name: 'Raptor Hallow Sanctuary', logo: 'images/clients/raptor-hallow.png', tone: 'light' },
-  // Text-only until you add logo files:
-  { name: 'Greater Cleveland Sports Commission' },
+  { name: 'Greater Cleveland Sports Commission', logo: 'images/clients/gcsc', tone: 'dark' },
+    // Text-only until you add logo files:
   { name: 'Petit Auto Wash' },
 ]
 
